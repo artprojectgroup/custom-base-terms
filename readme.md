@@ -9,10 +9,9 @@ Tags: permalinks, author, search, comments, pagination
 Requires at least: 5.0
 
 Tested up to: 7.2
-
 Requires PHP: 7.4
 
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 
 License: GNU General Public License v3 or later
 
@@ -94,6 +93,10 @@ Si necesitas ayuda para configurar o instalar **Custom Base Terms**, **Art Proje
 *En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.*
 
 ## Changelog
+
+### 1.2.1
+
+- Los enlaces a la web, a la documentación, a la donación y al soporte se abren en el idioma de quien mira la pantalla.
 
 ### 1.2.0
 

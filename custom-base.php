@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Custom Base Terms
-Version: 1.2.0
+Version: 1.2.1
 Plugin URI: https://wordpress.org/plugins/custom-base-terms/
 Description: With Custom Base Terms you can create a custom structures for URLs in author, search, comments and page. Created from <a href="https://profiles.wordpress.org/jfarthing84/" target="_blank">Jeff Farthing</a> <a href="https://wordpress.org/plugins/custom-author-base/" target="_blank"><strong>Custom Author Base</strong></a> plugin.
 Author: Art Project Group
@@ -11,7 +11,6 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-
 Text Domain: custom-base-terms
 Domain Path: /languages
 
@@ -27,18 +26,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 //Definimos constantes
 define( 'CUSTOM_BASE_TERMS_DIRECCION', plugin_basename( __FILE__ ) );
-define( 'CUSTOM_BASE_TERMS_VERSION', '1.2.0' );
+define( 'CUSTOM_BASE_TERMS_VERSION', '1.2.1' );
 
 //Definimos las variables
 $custom_base_terms = array( 	
 	'plugin'		=> 'Custom Base Terms', 
 	'plugin_uri'	=> 'custom-base-terms', 
-	'donacion' 		=> 'https://artprojectgroup.es/tienda/donacion',
-	'soporte' 		=> 'https://artprojectgroup.es/tienda/soporte-tecnico',
-	'plugin_url' 	=> 'https://artprojectgroup.es/plugins-para-wordpress/custom-base-terms', 
 	'ajustes'		=> 'options-permalink.php', 
-	'puntuacion' 	=> 'https://wordpress.org/support/view/plugin-reviews/custom-base-terms'
+	'puntuacion' 	=> 'https://wordpress.org/support/view/plugin-reviews/custom-base-terms',
+	//Cada direccion de la web, en espanol y en ingles.
+	'enlaces'		=> array(
+		'web'			=> array( 'https://artprojectgroup.es/', 'https://artprojectgroup.com/' ),
+		'plugin_url'	=> array( 'https://artprojectgroup.es/plugins-para-wordpress/custom-base-terms', 'https://artprojectgroup.com/wordpress-plugins/custom-base-terms' ),
+		'donacion'		=> array( 'https://artprojectgroup.es/tienda/donacion', 'https://artprojectgroup.com/shop/donation' ),
+		'soporte'		=> array( 'https://artprojectgroup.es/tienda/soporte-tecnico', 'https://artprojectgroup.com/shop/technical-support' ),
+		'documentacion'	=> array( 'https://artprojectgroup.es/documentacion/custom-base-terms', 'https://artprojectgroup.com/documentation/custom-base-terms' ),
+	)
 );
+
+/* Devuelve la direccion de la web en el idioma de quien mira la pantalla. Se resuelve al usarla y
+nunca al cargar el plugin, porque hasta que WordPress no identifica al usuario no se sabe su idioma. */
+function custom_base_terms_enlace( $clave ) {
+	global $custom_base_terms;
+
+	if ( ! isset( $custom_base_terms['enlaces'][ $clave ] ) ) {
+		return '';
+	}
+
+	$par = $custom_base_terms['enlaces'][ $clave ];
+
+	return ( 0 === strpos( get_user_locale(), 'es' ) ) ? $par[0] : $par[1];
+}
 
 //Array con los datos de los campos que vamos a añadir. El valor es la base que WordPress usa por defecto.
 $custom_base_terms_bases = array(
@@ -56,8 +74,8 @@ function custom_base_terms_enlaces( $enlaces, $archivo ) {
 	global $custom_base_terms;
 
 	if ( $archivo === CUSTOM_BASE_TERMS_DIRECCION ) {
-		$enlaces[] = '<a href="' . esc_url( $custom_base_terms['donacion'] ) . '" target="_blank" title="' . esc_attr( __( 'Make a donation by ', 'custom-base-terms' ) . 'APG' ) . '"><span class="genericon genericon-cart"></span></a>';
-		$enlaces[] = '<a href="'. esc_url( $custom_base_terms['plugin_url'] ) . '" target="_blank" title="' . esc_attr( $custom_base_terms['plugin'] ) . '"><strong class="artprojectgroup">APG</strong></a>';
+		$enlaces[] = '<a href="' . esc_url( custom_base_terms_enlace( 'donacion' ) ) . '" target="_blank" title="' . esc_attr( __( 'Make a donation by ', 'custom-base-terms' ) . 'APG' ) . '"><span class="genericon genericon-cart"></span></a>';
+		$enlaces[] = '<a href="'. esc_url( custom_base_terms_enlace( 'plugin_url' ) ) . '" target="_blank" title="' . esc_attr( $custom_base_terms['plugin'] ) . '"><strong class="artprojectgroup">APG</strong></a>';
 		$enlaces[] = '<a href="https://www.facebook.com/artprojectgroup" title="' . esc_attr( __( 'Follow us on ', 'custom-base-terms' ) . 'Facebook' ) . '" target="_blank"><span class="genericon genericon-facebook-alt"></span></a> <a href="https://twitter.com/artprojectgroup" title="' . esc_attr( __( 'Follow us on ', 'custom-base-terms' ) . 'Twitter' ) . '" target="_blank"><span class="genericon genericon-twitter"></span></a> <a href="https://es.linkedin.com/in/artprojectgroup" title="' . esc_attr( __( 'Follow us on ', 'custom-base-terms' ) . 'LinkedIn' ) . '" target="_blank"><span class="genericon genericon-linkedin"></span></a>';
 		$enlaces[] = '<a href="https://profiles.wordpress.org/artprojectgroup/" title="' . esc_attr( __( 'More plugins on ', 'custom-base-terms' ) . 'WordPress' ) . '" target="_blank"><span class="genericon genericon-wordpress"></span></a>';
 		$enlaces[] = '<a href="mailto:info@artprojectgroup.es" title="' . esc_attr( __( 'Contact us by ', 'custom-base-terms' ) . 'e-mail' ) . '"><span class="genericon genericon-mail"></span></a> <a href="skype:artprojectgroup" title="' . esc_attr( __( 'Contact us by ', 'custom-base-terms' ) . 'Skype' ) . '"><span class="genericon genericon-skype"></span></a>';
@@ -74,7 +92,7 @@ function custom_base_terms_enlace_de_ajustes( $enlaces ) {
 
 	$enlaces_de_ajustes = array(
 		'<a href="' . esc_url( admin_url( $custom_base_terms['ajustes'] ) ) . '" title="' . esc_attr( __( 'Settings of ', 'custom-base-terms' ) . $custom_base_terms['plugin'] ) . '">' . esc_html__( 'Settings', 'custom-base-terms' ) . '</a>', 
-		'<a href="' . esc_url( $custom_base_terms['soporte'] ) . '" target="_blank" title="' . esc_attr( __( 'Support of ', 'custom-base-terms' ) . $custom_base_terms['plugin'] ) . '">' . esc_html__( 'Support', 'custom-base-terms' ) . '</a>'
+		'<a href="' . esc_url( custom_base_terms_enlace( 'soporte' ) ) . '" target="_blank" title="' . esc_attr( __( 'Support of ', 'custom-base-terms' ) . $custom_base_terms['plugin'] ) . '">' . esc_html__( 'Support', 'custom-base-terms' ) . '</a>'
 	);
 	foreach( $enlaces_de_ajustes as $enlace_de_ajustes )	{
 		array_unshift( $enlaces, $enlace_de_ajustes );
@@ -157,7 +175,7 @@ function custom_base_terms_seccion() {
 	echo wp_kses_post( wpautop( __( 'These settings added by <strong class="artprojectgroup">APG</strong> control the WordPress base permalinks used for author, search, comments, pagination and feed pages.', 'custom-base-terms' ) ) );
 	include( plugin_dir_path( __FILE__ ) . 'includes/cuadro-informacion.php' );
 ?>
-<div class="cabecera"> <a href="<?php echo esc_url( $custom_base_terms['plugin_url'] ); ?>" title="<?php echo esc_attr( $custom_base_terms['plugin'] ); ?>" target="_blank"><img src="<?php echo esc_url( plugins_url( 'assets/images/cabecera.jpg', __FILE__ ) ); ?>" class="imagen" alt="<?php echo esc_attr( $custom_base_terms['plugin'] ); ?>" /></a> </div>
+<div class="cabecera"> <a href="<?php echo esc_url( custom_base_terms_enlace( 'plugin_url' ) ); ?>" title="<?php echo esc_attr( $custom_base_terms['plugin'] ); ?>" target="_blank"><img src="<?php echo esc_url( plugins_url( 'assets/images/cabecera.jpg', __FILE__ ) ); ?>" class="imagen" alt="<?php echo esc_attr( $custom_base_terms['plugin'] ); ?>" /></a> </div>
 <table class="form-table apg-table">
 	<tbody>
 <?php

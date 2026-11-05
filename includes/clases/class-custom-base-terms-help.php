@@ -15,16 +15,6 @@ defined( 'ABSPATH' ) || exit;
 class Custom_Base_Terms_Help {
 
 	/**
-	 * Dirección de la documentación completa, en español.
-	 */
-	const DOCS_URL = 'https://artprojectgroup.es/documentacion/custom-base-terms';
-
-	/**
-	 * Dirección de la documentación completa, en inglés.
-	 */
-	const DOCS_URL_EN = 'https://artprojectgroup.com/documentation/custom-base-terms';
-
-	/**
 	 * Añade el panel del plugin a la ayuda de la pantalla.
 	 *
 	 * La pantalla es del núcleo y su ayuda explica los enlaces permanentes de WordPress, así que
@@ -61,7 +51,8 @@ class Custom_Base_Terms_Help {
 	 * @return string
 	 */
 	private static function documentacion() {
-		return ( 0 === strpos( get_user_locale(), 'es' ) ) ? self::DOCS_URL : self::DOCS_URL_EN;
+		//El idioma lo decide custom_base_terms_enlace(), que es quien guarda las dos direcciones.
+		return custom_base_terms_enlace( 'documentacion' );
 	}
 
 	/**
