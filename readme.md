@@ -52,6 +52,8 @@ En nuestro sitio web oficial puede obtener más información sobre [**Custom Bas
 
 Tienes la [documentación completa](https://artprojectgroup.es/documentacion/custom-base-terms), con cada campo explicado uno a uno.
 
+Y puedes probarlo ya en la [demo](https://demos.artprojectgroup.es/custom-base-terms/): un WordPress completo que se abre en tu propio navegador, con el plugin ya instalado y configurado.
+
 ### Comentarios
 
 No olvides dejarnos tu comentario en:

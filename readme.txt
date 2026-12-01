@@ -35,6 +35,8 @@ You can learn more about **Custom Base Terms** on our [official website](https:/
 
 You can also read the [full documentation](https://artprojectgroup.com/documentation/custom-base-terms), with every field explained one by one.
 
+Or try it right now in the [live demo](https://demos.artprojectgroup.com/custom-base-terms/): a complete WordPress that opens in your own browser, with the plugin already installed and set up.
+
 = More plugins =
 You can find more [WordPress plugins](https://artprojectgroup.com/wordpress-plugins) at [Art Project Group](https://artprojectgroup.com) and on our [WordPress profile](https://profiles.wordpress.org/artprojectgroup/).
 
