@@ -153,7 +153,7 @@ Si necesitas ayuda para configurar o instalar **Custom Base Terms**, **Art Proje
 - Actualización del paquete de fuentes. Nuevo icono de Google+.
 - Actualización de las traducciones.
 
-### 1.0
+### 1.0.0
 
 - Actualización de las traducciones.
 - Nueva hoja de estilo sensible.
@@ -173,38 +173,38 @@ Si necesitas ayuda para configurar o instalar **Custom Base Terms**, **Art Proje
 
 - Corrección menor que evita la aparición de un código de error al recopilar información sobre el plugin.
 
-### 0.7
+### 0.7.0
 
 - Añadida caché para los datos externos.
 - Añadida función que limpia la caché cuando se borra el plugin.
 - Cambio del botón y enlace de donación.
 
-### 0.6
+### 0.6.0
 
 - Actualización de las hojas de estilo acorde al nuevo WordPress 8.
 
-### 0.5
+### 0.5.0
 
 - Inclusión de nuevos botones.
 - Añadido el campo Feed base.
 
-### 0.4
+### 0.4.0
 
 - Inclusión del botón Ajustes.
 - Actualización de los idiomas.
 
-### 0.3
+### 0.3.0
 
 - Pequeñas modificaciones de código.
 - Inclusión de enlaces.
 - Actualización de los textos de información.
 - Opción multilenguaje. 
 
-### 0.2
+### 0.2.0
 
 - Arreglo de pequeños errores en el código fuente.
 
-### 0.1
+### 0.1.0
 
 - Versión inicial.
 

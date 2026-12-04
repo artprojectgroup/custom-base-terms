@@ -103,7 +103,7 @@ If you need help to configure or install **Custom Base Terms**, **Art Project Gr
 = 1.0.1 =
 * Font package update. New Google+ icon.
 * Translations update.
-= 1.0 =
+= 1.0.0 =
 * Translations update.
 * New responsive stylesheet.
 * Internal structure reworked to follow the WordPress standards.
@@ -115,26 +115,26 @@ If you need help to configure or install **Custom Base Terms**, **Art Project Gr
 * Donation link change.
 = 0.7.1 =
 * Minor fix that prevents an error code when collecting the plugin information.
-= 0.7 =
+= 0.7.0 =
 * Added a cache for the external data.
 * Added a function that clears the cache when the plugin is deleted.
 * Donation button and link change.
-= 0.6 =
+= 0.6.0 =
 * Stylesheets updated for the new WordPress 8.
-= 0.5 =
+= 0.5.0 =
 * New buttons added.
 * Added the Feed base field.
-= 0.4 =
+= 0.4.0 =
 * Settings button added.
 * Languages update.
-= 0.3 =
+= 0.3.0 =
 * Minor code changes.
 * Links added.
 * Information texts update.
 * Multilingual option.
-= 0.2 =
+= 0.2.0 =
 * Fixed minor errors in the source code.
-= 0.1 =
+= 0.1.0 =
 * Initial version.
 
 == Upgrade Notice ==
