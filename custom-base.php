@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Custom Base Terms
-Version: 1.2.1
+Version: 1.2.2
 Plugin URI: https://wordpress.org/plugins/custom-base-terms/
 Description: With Custom Base Terms you can create a custom structures for URLs in author, search, comments and page. Created from <a href="https://profiles.wordpress.org/jfarthing84/" target="_blank">Jeff Farthing</a> <a href="https://wordpress.org/plugins/custom-author-base/" target="_blank"><strong>Custom Author Base</strong></a> plugin.
 Author: Art Project Group
@@ -26,28 +26,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 //Definimos constantes
 define( 'CUSTOM_BASE_TERMS_DIRECCION', plugin_basename( __FILE__ ) );
-define( 'CUSTOM_BASE_TERMS_VERSION', '1.2.1' );
+define( 'CUSTOM_BASE_TERMS_VERSION', '1.2.2' );
 
-//Definimos las variables
-$custom_base_terms = array( 	
-	'plugin'		=> 'Custom Base Terms', 
-	'plugin_uri'	=> 'custom-base-terms', 
-	'ajustes'		=> 'options-permalink.php', 
-	'puntuacion' 	=> 'https://wordpress.org/support/view/plugin-reviews/custom-base-terms',
-	//Cada direccion de la web, en espanol y en ingles.
-	'enlaces'		=> array(
-		'web'			=> array( 'https://artprojectgroup.es/', 'https://artprojectgroup.com/' ),
-		'plugin_url'	=> array( 'https://artprojectgroup.es/plugins-para-wordpress/custom-base-terms', 'https://artprojectgroup.com/wordpress-plugins/custom-base-terms' ),
-		'donacion'		=> array( 'https://artprojectgroup.es/tienda/donacion', 'https://artprojectgroup.com/shop/donation' ),
-		'soporte'		=> array( 'https://artprojectgroup.es/tienda/soporte-tecnico', 'https://artprojectgroup.com/shop/technical-support' ),
-		'documentacion'	=> array( 'https://artprojectgroup.es/documentacion/custom-base-terms', 'https://artprojectgroup.com/documentation/custom-base-terms' ),
-	)
-);
+/* Datos del plugin. En una función y no en una variable global por lo mismo que las bases: bajo
+WP-CLI, lo que un plugin declara en el ámbito del fichero no llega a $GLOBALS. */
+function custom_base_terms_datos() {
+	return array( 	
+		'plugin'		=> 'Custom Base Terms', 
+		'plugin_uri'	=> 'custom-base-terms', 
+		'ajustes'		=> 'options-permalink.php', 
+		'puntuacion' 	=> 'https://wordpress.org/support/view/plugin-reviews/custom-base-terms',
+		//Cada direccion de la web, en espanol y en ingles.
+		'enlaces'		=> array(
+			'web'			=> array( 'https://artprojectgroup.es/', 'https://artprojectgroup.com/' ),
+			'plugin_url'	=> array( 'https://artprojectgroup.es/plugins-para-wordpress/custom-base-terms', 'https://artprojectgroup.com/wordpress-plugins/custom-base-terms' ),
+			'donacion'		=> array( 'https://artprojectgroup.es/tienda/donacion', 'https://artprojectgroup.com/shop/donation' ),
+			'soporte'		=> array( 'https://artprojectgroup.es/tienda/soporte-tecnico', 'https://artprojectgroup.com/shop/technical-support' ),
+			'documentacion'	=> array( 'https://artprojectgroup.es/documentacion/custom-base-terms', 'https://artprojectgroup.com/documentation/custom-base-terms' ),
+		)
+	);
+}
 
 /* Devuelve la direccion de la web en el idioma de quien mira la pantalla. Se resuelve al usarla y
 nunca al cargar el plugin, porque hasta que WordPress no identifica al usuario no se sabe su idioma. */
 function custom_base_terms_enlace( $clave ) {
-	global $custom_base_terms;
+	$custom_base_terms = custom_base_terms_datos();
 
 	if ( ! isset( $custom_base_terms['enlaces'][ $clave ] ) ) {
 		return '';
@@ -58,20 +61,27 @@ function custom_base_terms_enlace( $clave ) {
 	return ( 0 === strpos( get_user_locale(), 'es' ) ) ? $par[0] : $par[1];
 }
 
-//Array con los datos de los campos que vamos a añadir. El valor es la base que WordPress usa por defecto.
-$custom_base_terms_bases = array(
-	'author_base'		=> 'author', 
-	'search_base'		=> 'search', 
-	'comments_base'		=> 'comments', 
-	'pagination_base'	=> 'page', 
-	'feed_base'			=> 'feed'
-);
+/* Array con los datos de los campos que vamos a añadir. El valor es la base que WordPress usa por
+defecto. Va en una función y no en una variable global porque WP-CLI carga WordPress desde dentro de
+un método de su propia clase: lo que un plugin declara en el ámbito del fichero no llega a $GLOBALS,
+la inicialización se encontraba el array vacío y se salía sin aplicar ninguna base. Las bases
+desaparecían de las reglas de reescritura en cada «wp rewrite flush» y volvían al guardar los
+enlaces permanentes, que se ejecuta por web. */
+function custom_base_terms_bases() {
+	return array(
+		'author_base'		=> 'author', 
+		'search_base'		=> 'search', 
+		'comments_base'		=> 'comments', 
+		'pagination_base'	=> 'page', 
+		'feed_base'			=> 'feed'
+	);
+}
 
 //Sin load_plugin_textdomain(): WordPress carga solo las traducciones de los plugins alojados en WordPress.org desde la versión 4.6.
 
 //Enlaces adicionales personalizados
 function custom_base_terms_enlaces( $enlaces, $archivo ) {
-	global $custom_base_terms;
+	$custom_base_terms = custom_base_terms_datos();
 
 	if ( $archivo === CUSTOM_BASE_TERMS_DIRECCION ) {
 		$enlaces[] = '<a href="' . esc_url( custom_base_terms_enlace( 'donacion' ) ) . '" target="_blank" title="' . esc_attr( __( 'Make a donation by ', 'custom-base-terms' ) . 'APG' ) . '"><span class="genericon genericon-cart"></span></a>';
@@ -88,7 +98,7 @@ add_filter( 'plugin_row_meta', 'custom_base_terms_enlaces', 10, 2 );
 
 //Añade el botón de configuración
 function custom_base_terms_enlace_de_ajustes( $enlaces ) { 
-	global $custom_base_terms;
+	$custom_base_terms = custom_base_terms_datos();
 
 	$enlaces_de_ajustes = array(
 		'<a href="' . esc_url( admin_url( $custom_base_terms['ajustes'] ) ) . '" title="' . esc_attr( __( 'Settings of ', 'custom-base-terms' ) . $custom_base_terms['plugin'] ) . '">' . esc_html__( 'Settings', 'custom-base-terms' ) . '</a>', 
@@ -104,9 +114,11 @@ add_filter( 'plugin_action_links_' . CUSTOM_BASE_TERMS_DIRECCION, 'custom_base_t
 
 //Inicializamos el plugin
 function custom_base_terms_inicio() {
-	global $wp_rewrite, $custom_base_terms_bases;
+	global $wp_rewrite;
 
-	if ( empty( $custom_base_terms_bases ) || ! $wp_rewrite instanceof WP_Rewrite ) {
+	$custom_base_terms_bases = custom_base_terms_bases();
+
+	if ( ! $wp_rewrite instanceof WP_Rewrite ) {
 		return;
 	}
 
@@ -120,7 +132,7 @@ add_action( 'init', 'custom_base_terms_inicio' );
 
 //Añadimos los campos a la página de Enlaces permanentes
 function custom_base_terms_enlaces_permanentes() {
-	global $custom_base_terms_bases;
+	$custom_base_terms_bases = custom_base_terms_bases();
 
 	/* El hook load-options-permalink.php se dispara en wp-admin/admin.php, antes de que options-permalink.php
 	compruebe la capacidad y el nonce, así que hay que verificar ambos aquí o cualquier usuario identificado
@@ -170,7 +182,10 @@ add_action( 'admin_head', 'custom_base_terms_ayuda' );
 
 //Añadimos la nueva sección
 function custom_base_terms_seccion() {
-	global $custom_base_terms_bases, $wp_rewrite, $custom_base_terms;
+	global $wp_rewrite;
+
+	$custom_base_terms		= custom_base_terms_datos();
+	$custom_base_terms_bases	= custom_base_terms_bases();
 
 	echo wp_kses_post( wpautop( __( 'These settings added by <strong class="artprojectgroup">APG</strong> control the WordPress base permalinks used for author, search, comments, pagination and feed pages.', 'custom-base-terms' ) ) );
 	include( plugin_dir_path( __FILE__ ) . 'includes/cuadro-informacion.php' );
@@ -280,7 +295,7 @@ function custom_base_terms_puntuacion( $nombre ) {
 
 //Devuelve el enlace con las estrellas de puntuación
 function custom_base_terms_obtiene_estrellas( $nombre ) {
-	global $custom_base_terms;
+	$custom_base_terms = custom_base_terms_datos();
 
 	if ( ! function_exists( 'wp_star_rating' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/template.php';

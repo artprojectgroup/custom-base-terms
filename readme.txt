@@ -5,7 +5,7 @@ Tags: permalinks, author, search, comments, pagination
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -68,6 +68,8 @@ If you need help to configure or install **Custom Base Terms**, **Art Project Gr
 1. Screenshot of **Custom Base Terms**.
 
 == Changelog ==
+= 1.2.2 =
+* Fix: the custom bases were lost every time the rewrite rules were flushed from WP-CLI, and the author, search, comments and pagination URLs fell back to the WordPress defaults until the permalinks were saved again from the dashboard.
 = 1.2.1 =
 * The links to the website, the documentation, the donation and the support now open in the language of whoever is looking at the screen.
 = 1.2.0 =

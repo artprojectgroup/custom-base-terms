@@ -11,7 +11,7 @@ Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
 
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 
 License: GNU General Public License v3 or later
 
@@ -95,6 +95,10 @@ Si necesitas ayuda para configurar o instalar **Custom Base Terms**, **Art Proje
 *En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.*
 
 ## Changelog
+
+### 1.2.2
+
+- Corrección: las bases personalizadas se perdían cada vez que se regeneraban las reglas de reescritura desde WP-CLI, y las URLs de autor, búsqueda, comentarios y paginación volvían a las de WordPress hasta que se guardaban de nuevo los enlaces permanentes desde el escritorio.
 
 ### 1.2.1
 
